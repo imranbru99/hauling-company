@@ -31,52 +31,52 @@ class DatabaseSeeder extends Seeder
                 'name' => 'Admin',
                 'password' => Hash::make('password'),
                 'role' => 'admin',
-                'phone' => '(614) 555-0100',
+                'phone' => '(303) 555-0100',
             ]
         );
         $admin->syncRoles(['admin']);
 
         User::query()->updateOrCreate(
-            ['email' => 'manager@blacktrailpaving.com'],
+            ['email' => 'manager@peakloadhauling.com'],
             [
                 'name' => 'Sam Rivera',
                 'password' => Hash::make('password'),
                 'role' => 'manager',
-                'phone' => '(614) 555-0101',
+                'phone' => '(303) 555-0101',
             ]
         )->syncRoles(['manager']);
 
         User::query()->updateOrCreate(
-            ['email' => 'crew@blacktrailpaving.com'],
+            ['email' => 'dispatch@peakloadhauling.com'],
             [
                 'name' => 'Nate Brooks',
                 'password' => Hash::make('password'),
                 'role' => 'staff',
-                'phone' => '(614) 555-0102',
+                'phone' => '(303) 555-0102',
             ]
         )->syncRoles(['staff']);
 
         $settings = [
-            'company_name' => 'Blacktrail Paving Co.',
-            'company_phone' => '(614) 555-0187',
-            'company_email' => 'hello@blacktrailpaving.com',
-            'whatsapp' => '16145550187',
-            'service_area' => 'Columbus, Dublin, Westerville & Central Ohio',
-            'tax_rate' => '7.50',
+            'company_name' => 'Peakload Hauling Co.',
+            'company_phone' => '(303) 555-0172',
+            'company_email' => 'hello@peakloadhauling.com',
+            'whatsapp' => '13035550172',
+            'service_area' => 'Denver, Aurora, Boulder, Colorado Springs & Front Range',
+            'tax_rate' => '8.31',
         ];
         foreach ($settings as $key => $value) {
             Setting::setValue($key, $value);
         }
 
         $products = [
-            ['name' => 'Hot-Mix Asphalt — Surface Course (ton)', 'sku' => 'HMA-SUR-T', 'category' => 'hotmix', 'unit_cost' => 78, 'unit_price' => 125, 'stock_qty' => 220, 'unit' => 'ton'],
-            ['name' => 'Hot-Mix Asphalt — Binder Course (ton)', 'sku' => 'HMA-BIN-T', 'category' => 'hotmix', 'unit_cost' => 72, 'unit_price' => 115, 'stock_qty' => 180, 'unit' => 'ton'],
-            ['name' => '#57 Crushed Stone Base (ton)', 'sku' => 'AGG-57-T', 'category' => 'aggregate', 'unit_cost' => 28, 'unit_price' => 48, 'stock_qty' => 340, 'unit' => 'ton'],
-            ['name' => 'Tack Coat Emulsion (gal)', 'sku' => 'TCK-EML-G', 'category' => 'emulsion', 'unit_cost' => 3.2, 'unit_price' => 6.5, 'stock_qty' => 900, 'unit' => 'gal'],
-            ['name' => 'Sealcoat Emulsion (gal)', 'sku' => 'SEA-EML-G', 'category' => 'sealcoat', 'unit_cost' => 2.8, 'unit_price' => 5.9, 'stock_qty' => 1200, 'unit' => 'gal'],
-            ['name' => 'Crack Fill Rubberized (box)', 'sku' => 'CRK-RUB-B', 'category' => 'crackfill', 'unit_cost' => 42, 'unit_price' => 78, 'stock_qty' => 45, 'unit' => 'box'],
-            ['name' => 'Geotextile Fabric Roll', 'sku' => 'GEO-FAB-R', 'category' => 'fabric', 'unit_cost' => 95, 'unit_price' => 160, 'stock_qty' => 16, 'unit' => 'roll'],
-            ['name' => 'Plate Compactor Rental Day', 'sku' => 'TL-PLT-D', 'category' => 'tool', 'unit_cost' => 35, 'unit_price' => 75, 'stock_qty' => 6, 'unit' => 'day'],
+            ['name' => 'Tri-Axle Dirt Haul (load)', 'sku' => 'HAUL-DIRT-L', 'category' => 'haul', 'unit_cost' => 95, 'unit_price' => 185, 'stock_qty' => 40, 'unit' => 'load'],
+            ['name' => 'End-Dump Spoil Haul (ton)', 'sku' => 'HAUL-SPL-T', 'category' => 'haul', 'unit_cost' => 12, 'unit_price' => 28, 'stock_qty' => 500, 'unit' => 'ton'],
+            ['name' => 'Class 6 Road Base (ton)', 'sku' => 'AGG-C6-T', 'category' => 'aggregate', 'unit_cost' => 18, 'unit_price' => 36, 'stock_qty' => 420, 'unit' => 'ton'],
+            ['name' => '3/4" Clean Rock (ton)', 'sku' => 'AGG-34-T', 'category' => 'aggregate', 'unit_cost' => 22, 'unit_price' => 42, 'stock_qty' => 310, 'unit' => 'ton'],
+            ['name' => 'Concrete Dump Fee Pass-Through', 'sku' => 'DUMP-CON-T', 'category' => 'dump', 'unit_cost' => 8, 'unit_price' => 12, 'stock_qty' => 999, 'unit' => 'ton'],
+            ['name' => 'Clean Dirt Dump Fee', 'sku' => 'DUMP-DIRT-L', 'category' => 'dump', 'unit_cost' => 25, 'unit_price' => 45, 'stock_qty' => 999, 'unit' => 'load'],
+            ['name' => 'Standby / Wait Time (hour)', 'sku' => 'WAIT-HR', 'category' => 'surcharge', 'unit_cost' => 40, 'unit_price' => 95, 'stock_qty' => 80, 'unit' => 'hour'],
+            ['name' => 'Fuel Surcharge (load)', 'sku' => 'FUEL-SUR-L', 'category' => 'surcharge', 'unit_cost' => 8, 'unit_price' => 18, 'stock_qty' => 200, 'unit' => 'load'],
         ];
         foreach ($products as $product) {
             Product::query()->updateOrCreate(
@@ -86,19 +86,19 @@ class DatabaseSeeder extends Seeder
         }
 
         $customers = collect([
-            ['name' => 'Allison Kent', 'email' => 'allison@example.com', 'phone' => '(614) 555-2201', 'company' => null, 'city' => 'Columbus', 'state' => 'OH', 'zip' => '43215', 'address' => '812 German Village Ave'],
-            ['name' => 'Derek Cho', 'email' => 'derek@northloopretail.com', 'phone' => '(614) 555-2210', 'company' => 'North Loop Retail', 'city' => 'Dublin', 'state' => 'OH', 'zip' => '43017', 'address' => '4500 Metro Center Dr'],
-            ['name' => 'Priya Shah', 'email' => 'ops@midwestlogistics.com', 'phone' => '(740) 555-2299', 'company' => 'Midwest Logistics', 'city' => 'Groveport', 'state' => 'OH', 'zip' => '43125', 'address' => '2100 Commerce Parkway'],
-            ['name' => 'Marcus Lee', 'email' => 'marcus.lee@example.com', 'phone' => '(614) 555-2188', 'company' => null, 'city' => 'Westerville', 'state' => 'OH', 'zip' => '43081', 'address' => '119 Meadowbrook Ln'],
-            ['name' => 'Helen Ortiz', 'email' => 'helen@oakridgehoa.org', 'phone' => '(614) 555-2177', 'company' => 'Oakridge HOA', 'city' => 'Hilliard', 'state' => 'OH', 'zip' => '43026', 'address' => '88 Oakridge Commons'],
+            ['name' => 'Allison Kent', 'email' => 'allison@example.com', 'phone' => '(303) 555-2201', 'company' => null, 'city' => 'Denver', 'state' => 'CO', 'zip' => '80205', 'address' => '812 Larimer St'],
+            ['name' => 'Derek Cho', 'email' => 'derek@frontedgesite.com', 'phone' => '(720) 555-2210', 'company' => 'Front Edge Siteworks', 'city' => 'Aurora', 'state' => 'CO', 'zip' => '80012', 'address' => '4500 Peoria St'],
+            ['name' => 'Priya Shah', 'email' => 'ops@rockymtnbuild.com', 'phone' => '(303) 555-2299', 'company' => 'Rocky Mtn Builders', 'city' => 'Boulder', 'state' => 'CO', 'zip' => '80301', 'address' => '2100 Pearl Pkwy'],
+            ['name' => 'Marcus Lee', 'email' => 'marcus.lee@example.com', 'phone' => '(719) 555-2188', 'company' => null, 'city' => 'Colorado Springs', 'state' => 'CO', 'zip' => '80903', 'address' => '119 Cascade Ave'],
+            ['name' => 'Helen Ortiz', 'email' => 'helen@plainsviewhoa.org', 'phone' => '(303) 555-2177', 'company' => 'Plainsview HOA', 'city' => 'Lakewood', 'state' => 'CO', 'zip' => '80226', 'address' => '88 Wadsworth Blvd'],
         ])->map(fn ($c) => Customer::query()->updateOrCreate(['email' => $c['email']], $c));
 
         $projects = [
-            ['customer' => 0, 'title' => 'Two-car driveway full-depth', 'service_type' => 'driveway', 'status' => 'scheduled', 'sq_ft' => 640, 'quoted_amount' => 5120],
-            ['customer' => 1, 'title' => 'Retail lot mill & overlay', 'service_type' => 'overlay', 'status' => 'in_progress', 'sq_ft' => 28000, 'quoted_amount' => 98000],
-            ['customer' => 2, 'title' => 'Warehouse apron rebuild', 'service_type' => 'parking_lot', 'status' => 'quoted', 'sq_ft' => 12000, 'quoted_amount' => 72000],
-            ['customer' => 3, 'title' => 'Driveway patch + sealcoat', 'service_type' => 'sealcoat', 'status' => 'completed', 'sq_ft' => 520, 'quoted_amount' => 2100, 'final_amount' => 2250],
-            ['customer' => 4, 'title' => 'HOA street resurfacing phase 1', 'service_type' => 'road', 'status' => 'invoiced', 'sq_ft' => 18000, 'quoted_amount' => 54000, 'final_amount' => 53200],
+            ['customer' => 0, 'title' => 'Basement dig dirt export', 'service_type' => 'dirt_fill', 'status' => 'scheduled', 'sq_ft' => 48, 'quoted_amount' => 4200],
+            ['customer' => 1, 'title' => 'Pad road-base delivery', 'service_type' => 'aggregate', 'status' => 'in_progress', 'sq_ft' => 220, 'quoted_amount' => 7800],
+            ['customer' => 2, 'title' => 'Utility trench spoil haul', 'service_type' => 'spoil', 'status' => 'quoted', 'sq_ft' => 90, 'quoted_amount' => 5400],
+            ['customer' => 3, 'title' => 'Garage demo debris haul', 'service_type' => 'demo', 'status' => 'completed', 'sq_ft' => 18, 'quoted_amount' => 2100, 'final_amount' => 2350],
+            ['customer' => 4, 'title' => 'HOA playground rock delivery', 'service_type' => 'aggregate', 'status' => 'invoiced', 'sq_ft' => 36, 'quoted_amount' => 3200, 'final_amount' => 3150],
         ];
 
         $projectModels = [];
@@ -116,7 +116,7 @@ class DatabaseSeeder extends Seeder
                     'final_amount' => $p['final_amount'] ?? null,
                     'start_date' => now()->subDays(10 - $i)->toDateString(),
                     'site_address' => trim(($customer->address ?? '').', '.$customer->city.', '.$customer->state),
-                    'notes' => 'Seeded demo job for Blacktrail ERP.',
+                    'notes' => 'Seeded demo job for Peakload ERP. sq_ft field stores tons/loads for haul tickets.',
                 ]
             );
         }
@@ -131,9 +131,9 @@ class DatabaseSeeder extends Seeder
                     'issue_date' => now()->subDays(8 - $idx)->toDateString(),
                     'due_date' => now()->addDays(14)->toDateString(),
                     'subtotal' => $project->final_amount ?? $project->quoted_amount,
-                    'tax' => round(($project->final_amount ?? $project->quoted_amount) * 0.075, 2),
-                    'total' => round(($project->final_amount ?? $project->quoted_amount) * 1.075, 2),
-                    'amount_paid' => in_array($project->status, ['completed', 'invoiced'], true) ? round(($project->final_amount ?? $project->quoted_amount) * 1.075, 2) : 0,
+                    'tax' => round(($project->final_amount ?? $project->quoted_amount) * 0.0831, 2),
+                    'total' => round(($project->final_amount ?? $project->quoted_amount) * 1.0831, 2),
+                    'amount_paid' => in_array($project->status, ['completed', 'invoiced'], true) ? round(($project->final_amount ?? $project->quoted_amount) * 1.0831, 2) : 0,
                     'status' => in_array($project->status, ['completed', 'invoiced'], true) ? 'paid' : 'sent',
                 ]
             );
@@ -153,25 +153,25 @@ class DatabaseSeeder extends Seeder
         }
 
         Appointment::query()->updateOrCreate(
-            ['title' => 'Driveway measure — Kent'],
+            ['title' => 'Basement dig haul — Kent'],
             [
                 'customer_id' => $customers[0]->id,
                 'project_id' => $projectModels[0]->id,
                 'type' => 'measure',
-                'starts_at' => now()->addDays(2)->setTime(9, 0),
-                'ends_at' => now()->addDays(2)->setTime(10, 0),
+                'starts_at' => now()->addDays(2)->setTime(7, 0),
+                'ends_at' => now()->addDays(2)->setTime(8, 0),
                 'status' => 'scheduled',
                 'location' => $customers[0]->address,
             ]
         );
         Appointment::query()->updateOrCreate(
-            ['title' => 'Retail lot paving day 1'],
+            ['title' => 'Road-base delivery day 1'],
             [
                 'customer_id' => $customers[1]->id,
                 'project_id' => $projectModels[1]->id,
                 'type' => 'install',
-                'starts_at' => now()->addDays(9)->setTime(6, 30),
-                'ends_at' => now()->addDays(9)->setTime(16, 30),
+                'starts_at' => now()->addDays(5)->setTime(6, 30),
+                'ends_at' => now()->addDays(5)->setTime(15, 30),
                 'status' => 'confirmed',
                 'location' => $customers[1]->address,
             ]
@@ -179,22 +179,22 @@ class DatabaseSeeder extends Seeder
 
         $posts = [
             [
-                'title' => 'Why Thin Overlays Fail on Soft Driveway Bases',
-                'excerpt' => 'Paving over pumping clay is the fastest way to alligator cracks — here is how Blacktrail prevents it.',
-                'cover' => 'https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1400&q=80',
-                'body' => "Ohio freeze–thaw punishes weak bases. If water sits under a thin asphalt skin, the mat flexes, cracks, and potholes within a season or two.\n\nBlacktrail probes soft spots, rebuilds aggregate base to design depth, and only then lays hot mix with proper compaction. If a contractor quotes an overlay without talking about base, ask what happens after the next spring thaw.",
+                'title' => 'How Dump Tickets Keep Dirt Haul Budgets Honest',
+                'excerpt' => 'Weighed tickets beat guessed loads — here is how Peakload documents every haul for GCs.',
+                'cover' => 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1400&q=80',
+                'body' => "Dirt looks the same in a bed until you hit the scale. Peakload logs dump tickets against each job so Front Range GCs can reconcile tonnage against the estimate.\n\nAsk for ticket copies with your weekly invoice packet. If a load waits at the gate, the standby note lands on the same ticket trail.",
             ],
             [
-                'title' => 'Mill & Overlay vs Full-Depth Rebuild: Choosing the Right Scope',
-                'excerpt' => 'Sound base favors milling. Failed base needs excavation. Matching scope saves money twice.',
-                'cover' => 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1400&q=80',
-                'body' => "Mill & overlay restores ride quality when the structure underneath is still competent. Full-depth rebuilds dig out failed pavement and stone so the new mat has something to sit on.\n\nOn commercial lots we often combine both: rebuild soft islands and entrances, mill the remainder, then pave a continuous wearing course. The site visit decides — not a one-line email quote.",
+                'title' => 'End Dump vs Tri-Axle: Matching Truck to Site Access',
+                'excerpt' => 'Tight pads and soft site roads change which truck finishes the cycle fastest.',
+                'cover' => 'https://images.unsplash.com/photo-1581094271901-8022df4466f9?auto=format&fit=crop&w=1400&q=80',
+                'body' => "Tri-axles move more rock per trip when roads allow. End dumps shine when you need a controlled tip or tighter approach. Peakload sizes the truck after we hear about gate width, overhead lines, and dump preference — not from a one-line text.",
             ],
             [
-                'title' => 'When to Sealcoat New Asphalt in Central Ohio',
-                'excerpt' => 'Seal too early and the emulsion peels. Wait too long and UV oxidizes the binder.',
-                'cover' => 'https://images.unsplash.com/photo-1494412579283-8b6ee3eadd18?auto=format&fit=crop&w=1400&q=80',
-                'body' => "Fresh hot mix needs time to cure before sealcoat. Applying emulsion too soon traps oils and can peel. Waiting years lets UV and water age the binder faster than necessary.\n\nBlacktrail typically recommends sealcoating after the pavement has cured and oil spots are cleaned — then crack-fill first. Ask us for a maintenance calendar with your closeout packet.",
+                'title' => 'Ordering Road Base Before the Pad Crew Arrives',
+                'excerpt' => 'Material delivery timing is as important as the tonnage itself.',
+                'cover' => 'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=1400&q=80',
+                'body' => "Dropping Class 6 before the grader is ready creates double handling. Peakload stages aggregate deliveries to the pad schedule so loaders stay productive and stockpiles stay clean. Share your pour or grade window when you book.",
             ],
         ];
         foreach ($posts as $post) {
@@ -212,13 +212,13 @@ class DatabaseSeeder extends Seeder
         }
 
         $articles = [
-            ['category' => 'issues', 'title' => 'Alligator cracking across the drive', 'body' => "1. Confirm whether cracks are surface-only or connected to soft base.\n2. Probe edges for pumping fines after rain.\n3. Saw-cut to sound asphalt; rebuild stone where base failed.\n4. Compact hot mix in lifts — do not thin-overlay alligator zones."],
-            ['category' => 'issues', 'title' => 'Ponding water in parking lot low spots', 'body' => "Low spots usually mean settlement or poor cross-slope. Survey elevations, mill or build leveling course, and pave to positive drainage. Sealcoat will not fix ponding."],
-            ['category' => 'guides', 'title' => 'Driveway paving day timeline', 'body' => "Day 0: Clear cars and keep pets inside.\nMorning: Excavate / mill, haul spoils, place and compact base.\nMidday: Tack (if overlay) and pave hot mix.\nAfternoon: Roll to density, check edges and transitions.\n+24–72h: Careful vehicle traffic depending on thickness and weather."],
-            ['category' => 'guides', 'title' => 'How to care for new asphalt', 'body' => "Avoid sharp steering while the mat is warm. Clean oil drips promptly. Do not park heavy trailers on soft edges in summer. Delay sealcoat until the pavement has cured enough for emulsion to bond."],
-            ['category' => 'admin', 'title' => 'Admin ERP quick start', 'body' => "Login at /admin with admin@example.com / password.\n1. Add customers in CRM.\n2. Create a Job/Project with sq ft and quote.\n3. Schedule appointments for measure/pave days.\n4. Convert completed jobs to invoices and record payments.\n5. Use AI Studio for blog drafts and troubleshooting suggestions.\n6. Update company Settings for phone, WhatsApp, and tax rate."],
+            ['category' => 'issues', 'title' => 'Loader waiting on trucks', 'body' => "1. Confirm truck ETA and dump cycle time.\n2. Add a second truck if haul distance exceeds 20 minutes one-way.\n3. Log standby if the delay was gate or dump related.\n4. Update the job notes so the invoice reflects actual loads."],
+            ['category' => 'issues', 'title' => 'Wrong dump facility for material', 'body' => "Verify soil/debris type before dispatch. Clean dirt, concrete, asphalt millings, and mixed C&D often require different facilities. Peakload confirms dump rules when the job is booked."],
+            ['category' => 'guides', 'title' => 'Dirt haul day timeline', 'body' => "Day 0: Confirm access, dump ticket, and truck size.\nMorning: First truck on site at loader ready time.\nMidday: Rotate cycles; watch wait time.\nAfternoon: Final ticket photos and yard return.\nCloseout: Loads reconciled to invoice."],
+            ['category' => 'guides', 'title' => 'How to prep a site for dump trucks', 'body' => "Clear overhead hazards, mark soft ground, keep a turnaround, and stage the loader. Share gate codes and dump preference the night before dispatch."],
+            ['category' => 'admin', 'title' => 'Admin ERP quick start', 'body' => "Login at /admin with admin@example.com / password.\n1. Add customers in CRM.\n2. Create a Job/Project with tons/loads and quote.\n3. Schedule appointments for site checks and haul days.\n4. Convert completed jobs to invoices and record payments.\n5. Use AI Studio for blog drafts and troubleshooting suggestions.\n6. Update company Settings for phone, WhatsApp, and tax rate."],
             ['category' => 'admin', 'title' => 'Roles: Admin, Manager, Staff', 'body' => "Admin: full ERP + settings + users.\nManager: jobs, inventory, invoices, scheduling.\nStaff: field-facing records and appointment updates.\nAssign roles on the Users resource."],
-            ['category' => 'troubleshoot', 'title' => 'Job running over tonnage estimate', 'body' => "Check actual sq ft and depth vs quote. Confirm extra base stone for soft spots. Log additional tons on the job notes, create a change-order invoice line, and update inventory stock quantities."],
+            ['category' => 'troubleshoot', 'title' => 'Job running over tonnage estimate', 'body' => "Check actual loads vs quote. Confirm extra spoil from soft dig or wet dirt. Log additional tons on the job notes, create a change-order invoice line, and update inventory stock quantities."],
             ['category' => 'troubleshoot', 'title' => 'Chatbot giving demo answers only', 'body' => "Demo mode is expected without API keys. Add OPENAI_API_KEY or GEMINI_API_KEY to .env, then clear config cache. The public chatbot and AI Studio will prefer live models when keys are present."],
         ];
         foreach ($articles as $article) {
@@ -232,5 +232,7 @@ class DatabaseSeeder extends Seeder
                 ]
             );
         }
+
+        $this->call(BusinessOpsSeeder::class);
     }
 }

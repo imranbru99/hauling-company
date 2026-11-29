@@ -57,7 +57,7 @@ class SiteController extends Controller
 
         ContactMessage::query()->create($data);
 
-        return back()->with('success', 'Thanks! Blacktrail will follow up within one business day.');
+        return back()->with('success', 'Thanks! Peakload will follow up within one business day.');
     }
 
     public function blog(): View
@@ -104,41 +104,41 @@ class SiteController extends Controller
     protected function serviceCatalog(): array
     {
         return [
-            'driveway-paving' => [
-                'title' => 'Residential Driveway Paving',
-                'summary' => 'Full-depth hot-mix driveways with compacted stone base and clean edges.',
-                'body' => 'Blacktrail excavates failed pavement, rebuilds base to design depth, and lays hot-mix asphalt with proper cross-slope so water leaves the drive — not pools in the middle. Ideal for Columbus and suburban residential properties that need more than a thin overlay.',
-                'image' => 'https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=1600&q=80',
+            'dirt-fill-hauling' => [
+                'title' => 'Dirt & Fill Hauling',
+                'summary' => 'Export cut material or import engineered fill with weighed dump tickets.',
+                'body' => 'Peakload stages end-dump and tri-axle trucks for cut/fill cycles on Front Range jobsites. We coordinate dump destinations, track tonnage tickets, and keep loaders fed so excavators are never waiting on trucks.',
+                'image' => 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1600&q=80',
             ],
-            'parking-lot-paving' => [
-                'title' => 'Commercial Parking Lot Paving',
-                'summary' => 'Lot rebuilds engineered for drainage, stall layout, and delivery traffic.',
-                'body' => 'From retail pads to office campuses, we phase paving to keep entrances open, correct ponding, and deliver a dense mat ready for striping. Optional coordination with restriping contractors after cure.',
-                'image' => 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=80',
+            'aggregate-delivery' => [
+                'title' => 'Aggregate Delivery',
+                'summary' => 'Road base, rock, sand, and recycled concrete delivered to the pad.',
+                'body' => 'Order by the ton or by the load. Peakload sources common Front Range aggregates and drops them where your crew needs them — driveways, pads, trenches, and staging yards included.',
+                'image' => 'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=1600&q=80',
             ],
-            'mill-overlay' => [
-                'title' => 'Mill & Overlay',
-                'summary' => 'Remove the failed wearing course, restore profile, pave a new lift.',
-                'body' => 'When base is sound but the surface is oxidized or rutted, mill & overlay restores ride quality without a full-depth rebuild. We mill to depth, clean the deck, tack, and pave a calibrated overlay.',
-                'image' => 'https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=1600&q=80',
+            'construction-spoil' => [
+                'title' => 'Construction Spoil Removal',
+                'summary' => 'Keep excavations clear with staged dump-truck cycles off the site.',
+                'body' => 'From foundation digs to utility trenches, we haul spoil to approved facilities. Tell us soil type and access constraints and we will size the truck and dump plan before the first load leaves.',
+                'image' => 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80',
             ],
-            'asphalt-patching' => [
-                'title' => 'Asphalt Patching & Repair',
-                'summary' => 'Saw-cut patches for potholes, utility cuts, and alligator sections.',
-                'body' => 'We saw-cut to sound asphalt, rebuild base where needed, and compact hot mix in lifts. Better than throw-and-go cold patch when you want a lasting repair before winter.',
-                'image' => 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1600&q=80',
+            'demo-debris-hauling' => [
+                'title' => 'Demo Debris Hauling',
+                'summary' => 'Move demolition debris and mixed construction waste with the right dump ticket.',
+                'body' => 'Peakload hauls demo loads that fit dump-truck specs — concrete chunks, asphalt millings, and mixed C&D when the receiving facility allows. We confirm dump fees and material rules up front so there are no surprises at the gate.',
+                'image' => 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80',
             ],
-            'sealcoating' => [
-                'title' => 'Sealcoating',
-                'summary' => 'Protective emulsion coats that refresh oxidized asphalt and slow aging.',
-                'body' => 'On structurally sound pavements we clean, crack-fill, and apply professional-grade sealcoat. Timing matters — we do not sealcoat brand-new hot mix until it has cured enough for the emulsion to bond.',
-                'image' => 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1600&q=80',
+            'site-material-transport' => [
+                'title' => 'Site Material Transport',
+                'summary' => 'Shuttle rock, dirt, and stockpile material between pads and yards.',
+                'body' => 'Need material moved from stockpile A to pad B without leaving the project? We run short-haul cycles with trucks sized for site roads and turnarounds.',
+                'image' => 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=1600&q=80',
             ],
-            'road-resurfacing' => [
-                'title' => 'Road & Street Resurfacing',
-                'summary' => 'Light municipal and HOA street overlays with traffic control planning.',
-                'body' => 'Neighborhood streets, HOA roads, and private lanes get milled or leveled and overlaid with mix suited to the traffic class. We plan phasing so residents keep access during the pour window.',
-                'image' => 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=80',
+            'same-day-dispatch' => [
+                'title' => 'Same-Day Truck Dispatch',
+                'summary' => 'When a loader is waiting, Peakload can often put a truck on the road today.',
+                'body' => 'Call early with address, material, and dump preference. Subject to fleet availability across Denver, Aurora, Boulder, and Colorado Springs corridors.',
+                'image' => 'https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1600&q=80',
             ],
         ];
     }

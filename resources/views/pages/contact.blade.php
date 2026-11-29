@@ -1,16 +1,16 @@
-@extends('layouts.app')
-@section('title', 'Contact Blacktrail')
+﻿@extends('layouts.app')
+@section('title', 'Contact Peakload')
 @section('content')
 <section class="section">
     <div class="wrap grid-2">
         <div>
             <h2>Contact</h2>
-            <p class="lede">Tell us about your driveway, parking lot, or overlay. We’ll schedule a Central Ohio site visit and send a written paving recommendation.</p>
+            <p class="lede">Tell us about your dirt haul, gravel delivery, or spoil removal. We’ll confirm truck size, dump tickets, and a Front Range dispatch window.</p>
             <div class="panel">
-                <p><strong>Phone:</strong> (614) 555-0187</p>
-                <p><strong>Email:</strong> hello@blacktrailpaving.com</p>
-                <p><strong>Service area:</strong> Columbus, Dublin, Westerville & Central Ohio</p>
-                <p><strong>WhatsApp:</strong> <a href="https://wa.me/16145550187" target="_blank" rel="noopener">Chat now</a></p>
+                <p><strong>Phone:</strong> (303) 555-0172</p>
+                <p><strong>Email:</strong> hello@peakloadhauling.com</p>
+                <p><strong>Service area:</strong> Denver, Aurora, Boulder, Colorado Springs & Front Range</p>
+                <p><strong>WhatsApp:</strong> <a href="https://wa.me/13035550172" target="_blank" rel="noopener">Chat now</a></p>
             </div>
         </div>
         <div class="panel">

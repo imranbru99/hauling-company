@@ -11,36 +11,36 @@ class AiService
     /** @var array<int, array{q: string, a: string}> */
     protected array $faq = [
         [
-            'q' => 'how long asphalt cure dry time drive',
-            'a' => 'Hot-mix asphalt is usually firm enough for careful vehicle traffic within 24–72 hours depending on thickness and temperature. Avoid sharp turns and heavy trucks for several days. Full hardening continues as the mix cools and densifies.',
+            'q' => 'cost price estimate ton load haul dirt',
+            'a' => 'Front Range dump-truck hauling is usually quoted per load or per ton plus dump fees. Distance to dump, truck size, wait time, and material type all matter. Call (303) 555-0172 with the address and material for a same-day estimate.',
         ],
         [
-            'q' => 'driveway cost price estimate sq ft',
-            'a' => 'Most residential driveway paving projects in Central Ohio run roughly $4–$10 per sq ft installed, depending on excavation depth, base stone, drainage, and mix. Request a free on-site measure for an exact quote.',
+            'q' => 'truck size tri axle end dump capacity',
+            'a' => 'Peakload runs end dumps and tri-axles sized for dirt, rock, and spoil. Typical loads depend on material density and legal weight — we match the truck to site access and the receiving facility.',
         ],
         [
-            'q' => 'mill overlay patch sealcoat services',
-            'a' => 'Blacktrail offers full-depth driveway paving, commercial parking lot paving, mill & overlay, saw-cut patching, sealcoating, and light municipal / HOA street resurfacing across Columbus and Central Ohio.',
+            'q' => 'services dirt gravel aggregate spoil demo delivery',
+            'a' => 'Peakload offers dirt & fill hauling, aggregate delivery, construction spoil removal, demo debris hauling, on-site material transport, and same-day dispatch across Denver and the Front Range.',
         ],
         [
-            'q' => 'base stone compaction drainage',
-            'a' => 'Every Blacktrail full-depth job verifies subgrade, places compacted aggregate base to design depth, and sets cross-slope so water sheds off the pavement. Soft base is the #1 reason asphalt fails early.',
+            'q' => 'dump ticket landfill facility fee',
+            'a' => 'We confirm dump destinations and gate fees before the first load. Clean dirt, rock, concrete, and mixed C&D may go to different facilities — tell us the material so tickets stay clean.',
         ],
         [
-            'q' => 'warranty maintenance clean sealcoat',
-            'a' => 'Residential installs include a workmanship warranty spelled out in your contract. Keep oil drips cleaned, sealcoat when the pavement is structurally sound, and avoid parking heavy trailers on soft edges in summer heat.',
+            'q' => 'schedule appointment dispatch contact same day',
+            'a' => 'Call or text (303) 555-0172, use the contact form, or WhatsApp us. Denver metro and Front Range dispatches are often available within 1–2 business days; same-day when the fleet has open slots.',
         ],
         [
-            'q' => 'commercial parking lot industrial',
-            'a' => 'For commercial lots we design for drainage, delivery traffic, and phased access so businesses stay open. After cure, lots can be restriped. Ask about mill & overlay vs full rebuild during the site visit.',
+            'q' => 'wait time standby demurrage loader',
+            'a' => 'Quoted rates assume reasonable load/unload cycles. Extended standby waiting on a loader or gate can add hourly charges — we flag that on the ticket and the invoice.',
         ],
         [
-            'q' => 'schedule appointment quote contact',
-            'a' => 'Call or text (614) 555-0187, use the contact form, or WhatsApp us. Site visits for Columbus, Dublin, Westerville, and surrounding Central Ohio towns are usually available within 2–3 business days.',
+            'q' => 'service area denver aurora boulder colorado springs',
+            'a' => 'Peakload covers Denver, Aurora, Boulder, Colorado Springs, and surrounding Front Range corridors. Ask about staging for multi-day excavation cycles.',
         ],
         [
-            'q' => 'pothole alligator cracking freeze thaw',
-            'a' => 'Potholes and alligator cracking usually signal base failure or water intrusion. We saw-cut to sound asphalt, rebuild base when needed, and compact hot mix in lifts — not just dump cold patch and hope.',
+            'q' => 'aggregate gravel road base sand delivery',
+            'a' => 'We deliver common Front Range aggregates — road base, gravel, sand, and recycled concrete — by the ton or load. Share product and drop location for timing.',
         ],
     ];
 
@@ -85,10 +85,10 @@ class AiService
     public function generate(string $type, string $prompt): string
     {
         $message = match ($type) {
-            'blog' => "Write a concise SEO blog post outline and intro for an asphalt paving company about: {$prompt}",
-            'description' => "Write a compelling product/service description for asphalt paving: {$prompt}",
-            'automation' => "Suggest 5 practical AI automations for an asphalt paving SME ERP related to: {$prompt}",
-            'troubleshoot' => "Troubleshoot this asphalt paving operations issue with clear steps: {$prompt}",
+            'blog' => "Write a concise SEO blog post outline and intro for a dump truck hauling company about: {$prompt}",
+            'description' => "Write a compelling product/service description for dump truck hauling: {$prompt}",
+            'automation' => "Suggest 5 practical AI automations for a hauling SME ERP related to: {$prompt}",
+            'troubleshoot' => "Troubleshoot this dump truck hauling operations issue with clear steps: {$prompt}",
             default => $prompt,
         };
 
@@ -120,7 +120,7 @@ class AiService
             return $best;
         }
 
-        return 'Thanks for reaching Blacktrail Paving Co. We pave driveways, parking lots, and mill & overlays across Columbus and Central Ohio. Ask about cure times, pricing, sealcoat timing, patching, or scheduling—or call (614) 555-0187 for a free site visit.';
+        return 'Thanks for reaching Peakload Hauling Co. We haul dirt, rock, spoil, and demo debris across Denver and the Front Range. Ask about truck sizes, tonnage pricing, dump tickets, aggregate delivery, or scheduling—or call (303) 555-0172 to book a haul.';
     }
 
     protected function callOpenAi(string $message, string $key): string
@@ -132,7 +132,7 @@ class AiService
                 'messages' => [
                     [
                         'role' => 'system',
-                        'content' => 'You are the Blacktrail Paving Co. assistant for a Columbus, Ohio asphalt paving contractor. Be concise, practical, and focused on driveways, parking lots, mill & overlay, patching, sealcoating, and Central Ohio freeze–thaw conditions. Never invent illegal claims.',
+                        'content' => 'You are the Peakload Hauling Co. assistant for a Denver / Colorado Front Range dump truck hauling company. Be concise, practical, and focused on dirt haul-away, aggregate delivery, construction spoil, demo debris, truck dispatch, and dump tickets. Never invent illegal claims.',
                     ],
                     ['role' => 'user', 'content' => $message],
                 ],
@@ -152,7 +152,7 @@ class AiService
                 'contents' => [
                     [
                         'parts' => [
-                            ['text' => "You are Blacktrail Paving Co. assistant (Columbus asphalt paving). Answer briefly:\n{$message}"],
+                            ['text' => "You are Peakload Hauling Co. assistant (Denver dump truck hauling). Answer briefly:\n{$message}"],
                         ],
                     ],
                 ],

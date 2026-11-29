@@ -1,10 +1,10 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 @section('title', 'Blog')
 @section('content')
 <section class="section">
     <div class="wrap">
         <h2>Blog</h2>
-        <p class="lede">Field notes on asphalt paving, overlays, and pavement care for Central Ohio properties.</p>
+        <p class="lede">Field notes on dump-truck hauling, material delivery, and Front Range jobsite logistics.</p>
         <div class="grid-3">
             @foreach($posts as $post)
                 <a class="panel" href="{{ route('blog.show', $post->slug) }}">

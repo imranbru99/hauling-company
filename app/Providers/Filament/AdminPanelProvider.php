@@ -26,7 +26,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
-            ->brandName('Blacktrail Paving')
+            ->brandName('Peakload Hauling')
             ->colors([
                 'primary' => Color::hex('#e8a317'),
                 'gray' => Color::Slate,
